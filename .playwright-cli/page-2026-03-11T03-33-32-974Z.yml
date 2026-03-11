@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to Main Content" [ref=e3] [cursor=pointer]:
+      - /url: javascript:void(0);
+    - banner [ref=e4]:
+      - generic [ref=e11]:
+        - button "Navigation menu" [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: Navigation menu
+        - link "DSCO Support" [ref=e24] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - generic [ref=e26]: DSCO Support
+        - button "Expand search" [ref=e32] [cursor=pointer]:
+          - img [ref=e153]
+          - generic [ref=e34]: Expand search
+    - main [ref=e35]:
+      - generic [ref=e37]:
+        - generic [ref=e156]:
+          - generic [ref=e157]:
+            - heading "Your case was created." [level=1] [ref=e158]
+            - generic [ref=e159]: We’ll get back to you shortly. In the meantime, please check your inbox for an acknowledgment email containing your case number, which you can use for any follow-up communication with us.
+          - generic [ref=e160]:
+            - heading "Case summary" [level=2] [ref=e161]
+            - generic [ref=e162]:
+              - generic [ref=e164]: "Subject:"
+              - generic [ref=e166]: PGA TOUR Superstore beverage vendor intake request — GLF Water
+            - generic [ref=e167]:
+              - generic [ref=e169]: "Description:"
+              - generic [ref=e171]: "Hello PGA TOUR Superstore / Rithum team,\\n\\nWe are requesting the official beverage-category vendor intake path and merchant-team routing for GLF Water.\\n\\nCompany: GLF Water\\nBrand URL: https://yrs-clean-friends-prefix.trycloudflare.com\\nPrimary Contact: Mike Tobias (Founding Team)\\nEmail: m@mctech.llc\\n\\nProduct and pricing summary (GLF-8 pitch materials):\\n- 9-Hole Sampler (6-pack), MSRP \\n- Weekend Warrior (12-pack), MSRP \\n- Pro Shop Case (24-pack), MSRP \\n- Proposed pilot SKUs: 12-pack + 24-pack\\n- Pilot proposal: Southern California, 60 days, weekly velocity + reorder tracking\\n\\nPlease share the correct vendor application packet, required compliance documents for first review, and direct routing to the beverage category buyer/merchant team.\\n\\nThank you."
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - heading "Need Answers Fast?" [level=2] [ref=e66]
+            - text: Start typing a subject to find what you need here.
+          - list [ref=e69]:
+            - listitem [ref=e70]:
+              - link "The Rithum supplier setup guide 10-Feb-2026" [ref=e72] [cursor=pointer]:
+                - /url: /s/article/The-Rithum-supplier-setup-guide
+                - generic [ref=e73]: The Rithum supplier setup guide
+                - generic [ref=e74]: 10-Feb-2026
+            - listitem [ref=e75]:
+              - link "Joining the Network 29-Sept-2025" [ref=e77] [cursor=pointer]:
+                - /url: /s/article/Joining-the-Network
+                - generic [ref=e78]: Joining the Network
+                - generic [ref=e79]: 29-Sept-2025
+            - listitem [ref=e80]:
+              - link "Integrating with the platform 29-Sept-2025" [ref=e82] [cursor=pointer]:
+                - /url: /s/article/Integrating-with-the-platform
+                - generic [ref=e83]: Integrating with the platform
+                - generic [ref=e84]: 29-Sept-2025
+            - listitem [ref=e85]:
+              - link "About Rithum Solutions 29-Sept-2025" [ref=e87] [cursor=pointer]:
+                - /url: /s/article/About-Rithum-Solutions
+                - generic [ref=e88]: About Rithum Solutions
+                - generic [ref=e89]: 29-Sept-2025
+            - listitem [ref=e90]:
+              - link "Creating custom pipeline rules 29-Sept-2025" [ref=e92] [cursor=pointer]:
+                - /url: /s/article/Creating-custom-pipeline-rules
+                - generic [ref=e93]: Creating custom pipeline rules
+                - generic [ref=e94]: 29-Sept-2025
+            - listitem [ref=e95]:
+              - link "Logging in to the Rithum platform 29-Sept-2025" [ref=e97] [cursor=pointer]:
+                - /url: /s/article/Logging-in-to-the-Rithum-platform
+                - generic [ref=e98]: Logging in to the Rithum platform
+                - generic [ref=e99]: 29-Sept-2025
+    - contentinfo
+  - generic:
+    - status
+  - generic [ref=e101]: Contact Support

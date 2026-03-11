@@ -1,0 +1,21 @@
+- generic [ref=e1]:
+  - generic [ref=e199]:
+    - link "Skip to Main Content" [ref=e200] [cursor=pointer]:
+      - /url: javascript:void(0);
+    - banner [ref=e201]:
+      - generic [ref=e208]:
+        - button "Navigation menu" [ref=e210] [cursor=pointer]:
+          - generic [ref=e211]: Navigation menu
+        - link "DSCO Support" [ref=e221] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - generic [ref=e223]: DSCO Support
+        - button "Expand search" [active] [ref=e229] [cursor=pointer]:
+          - generic [ref=e230]:
+            - img
+          - generic [ref=e231]: Expand search
+    - main
+    - contentinfo
+  - generic:
+    - status
+  - generic [ref=e236]: Loading
+  - generic [ref=e197]: Contact Support

@@ -1,0 +1,89 @@
+- generic [ref=e1]:
+  - generic [ref=e199]:
+    - link "Skip to Main Content" [ref=e200] [cursor=pointer]:
+      - /url: javascript:void(0);
+    - banner [ref=e201]:
+      - generic [ref=e208]:
+        - button "Navigation menu" [ref=e210] [cursor=pointer]:
+          - generic [ref=e211]: Navigation menu
+        - link "DSCO Support" [ref=e221] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - generic [ref=e223]: DSCO Support
+        - button "Expand search" [active] [ref=e229] [cursor=pointer]:
+          - generic [ref=e230]:
+            - img
+          - generic [ref=e231]: Expand search
+    - main [ref=e238]:
+      - generic [ref=e240]:
+        - generic [ref=e244]:
+          - generic [ref=e245]:
+            - heading "Contact Customer Support" [level=1] [ref=e246]
+            - text: Tell us how we can help.
+          - group "Contact Support Form" [ref=e248]:
+            - list [ref=e249]:
+              - listitem [ref=e250]:
+                - generic [ref=e254]:
+                  - generic [ref=e255]: "*Full Name"
+                  - textbox "Full Name" [ref=e257]
+              - listitem [ref=e258]:
+                - generic [ref=e262]:
+                  - generic [ref=e263]: "*Web Email"
+                  - textbox "Web Email" [ref=e265]
+              - listitem [ref=e266]:
+                - generic [ref=e270]:
+                  - generic [ref=e271]: "*Subject"
+                  - textbox "Subject" [ref=e273]
+              - listitem [ref=e274]:
+                - generic [ref=e276]:
+                  - generic [ref=e277]: "*Description"
+                  - textbox "Description" [ref=e279]
+                  - status
+              - listitem [ref=e280]:
+                - generic [ref=e284]:
+                  - generic [ref=e285]: Company Name
+                  - textbox "Company Name" [ref=e287]
+              - listitem [ref=e288]:
+                - generic [ref=e292]:
+                  - generic [ref=e293]: Retailer Connection
+                  - textbox "Retailer Connection" [ref=e295]
+            - generic [ref=e296]: Contact Support Form
+          - button "Submit" [ref=e298] [cursor=pointer]
+        - generic [ref=e302]:
+          - generic [ref=e303]:
+            - heading "Need Answers Fast?" [level=2] [ref=e304]
+            - text: Start typing a subject to find what you need here.
+          - list [ref=e307]:
+            - listitem [ref=e308]:
+              - link "The Rithum supplier setup guide Feb 10, 2026" [ref=e310] [cursor=pointer]:
+                - /url: /s/article/The-Rithum-supplier-setup-guide
+                - generic [ref=e311]: The Rithum supplier setup guide
+                - generic [ref=e312]: Feb 10, 2026
+            - listitem [ref=e313]:
+              - link "Joining the Network Sep 29, 2025" [ref=e315] [cursor=pointer]:
+                - /url: /s/article/Joining-the-Network
+                - generic [ref=e316]: Joining the Network
+                - generic [ref=e317]: Sep 29, 2025
+            - listitem [ref=e318]:
+              - link "Integrating with the platform Sep 29, 2025" [ref=e320] [cursor=pointer]:
+                - /url: /s/article/Integrating-with-the-platform
+                - generic [ref=e321]: Integrating with the platform
+                - generic [ref=e322]: Sep 29, 2025
+            - listitem [ref=e323]:
+              - link "About Rithum Solutions Sep 29, 2025" [ref=e325] [cursor=pointer]:
+                - /url: /s/article/About-Rithum-Solutions
+                - generic [ref=e326]: About Rithum Solutions
+                - generic [ref=e327]: Sep 29, 2025
+            - listitem [ref=e328]:
+              - link "Creating custom pipeline rules Sep 29, 2025" [ref=e330] [cursor=pointer]:
+                - /url: /s/article/Creating-custom-pipeline-rules
+                - generic [ref=e331]: Creating custom pipeline rules
+                - generic [ref=e332]: Sep 29, 2025
+            - listitem [ref=e333]:
+              - link "Logging in to the Rithum platform Sep 29, 2025" [ref=e335] [cursor=pointer]:
+                - /url: /s/article/Logging-in-to-the-Rithum-platform
+                - generic [ref=e336]: Logging in to the Rithum platform
+                - generic [ref=e337]: Sep 29, 2025
+    - contentinfo
+  - generic:
+    - status
+  - generic [ref=e197]: Contact Support

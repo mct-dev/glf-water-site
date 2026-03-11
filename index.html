@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLF Water | Built for Golfers</title>
+    <meta
+      name="description"
+      content="GLF Water is the golf energy drink engineered for hydration, focus, and clean on-course performance."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="GLF Water home">GLF WATER</a>
+      <a class="header-cta" href="#shop">Shop Now</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <p class="eyebrow">Golf Performance Hydration</p>
+        <h1>Built for Golfers Who Play to Win</h1>
+        <p class="hero-copy">
+          GLF Water blends clean energy, electrolytes, and focused hydration for long rounds,
+          hot range sessions, and pressure putts.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Buy GLF</a>
+          <a class="btn btn-ghost" href="#story">Our Story</a>
+        </div>
+      </section>
+
+      <section id="story" class="section card story-card">
+        <h2>Brand Story</h2>
+        <p>
+          Most energy drinks were made for desks and gyms, not fairways. GLF Water was designed for
+          golfers who need sustained focus, smooth energy, and hydration that keeps pace from tee-off
+          to the 18th green.
+        </p>
+        <ul class="story-list">
+          <li>Hydration support for heat and long rounds</li>
+          <li>Clean caffeine profile for stable focus</li>
+          <li>No syrupy aftertaste, no crash</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Choose Your Round Fuel</h2>
+        <p class="section-lead">Three ready-to-ship options for launch customers.</p>
+        <div class="product-grid">
+          <article class="product-card">
+            <p class="product-tag">Starter</p>
+            <h3>9-Hole Sampler</h3>
+            <p>6-pack mixed flavors for first-time players.</p>
+            <p class="price">$18</p>
+          </article>
+          <article class="product-card featured">
+            <p class="product-tag">Best Seller</p>
+            <h3>Weekend Warrior</h3>
+            <p>12-pack built for two rounds plus range days.</p>
+            <p class="price">$34</p>
+          </article>
+          <article class="product-card">
+            <p class="product-tag">Clubhouse</p>
+            <h3>Pro Shop Case</h3>
+            <p>24-pack case for teams, events, and golf trips.</p>
+            <p class="price">$62</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="shop" class="section card shop-card">
+        <h2>Online Store</h2>
+        <p>
+          Fast checkout powered by Stripe payment links. Select your bundle and continue to secure
+          checkout.
+        </p>
+
+        <form id="checkout-form" class="checkout-form">
+          <label for="bundle">Select bundle</label>
+          <select id="bundle" name="bundle" required>
+            <option value="starter">9-Hole Sampler (6-pack)</option>
+            <option value="weekend" selected>Weekend Warrior (12-pack)</option>
+            <option value="clubhouse">Pro Shop Case (24-pack)</option>
+          </select>
+
+          <button class="btn btn-primary" type="submit">Continue to Checkout</button>
+          <p id="checkout-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="email" class="section card email-card">
+        <h2>Early Access and Wholesale List</h2>
+        <p>
+          Join our list for launch drops, member pricing, and early wholesale opportunities for pro
+          shops.
+        </p>
+
+        <form
+          id="email-form"
+          class="email-form"
+          name="glf-waitlist"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="glf-waitlist" />
+          <input type="text" name="bot-field" hidden tabindex="-1" autocomplete="off" />
+          <label for="email">Email address</label>
+          <div class="email-row">
+            <input id="email" name="email" type="email" placeholder="you@club.com" required />
+            <button class="btn btn-primary" type="submit">Join</button>
+          </div>
+          <p id="email-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GLF Water | Built for Golfers</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
