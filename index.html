@@ -22,7 +22,14 @@
 
     <header class="site-header">
       <a class="logo" href="#top" aria-label="GLF Water home">GLF WATER</a>
-      <a class="header-cta" href="#shop">Shop Now</a>
+      <a
+        class="header-cta"
+        data-shopify-link
+        href="https://glfwtr.myshopify.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Shop Now</a
+      >
     </header>
 
     <main id="top">
@@ -34,7 +41,14 @@
           hot range sessions, and pressure putts.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#shop">Buy GLF</a>
+          <a
+            class="btn btn-primary"
+            data-shopify-link
+            href="https://glfwtr.myshopify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Buy GLF</a
+          >
           <a class="btn btn-ghost" href="#story">Our Story</a>
         </div>
       </section>
@@ -55,54 +69,60 @@
 
       <section class="section">
         <h2>Choose Your Round Fuel</h2>
-        <p class="section-lead">Three ready-to-ship options for launch customers.</p>
+        <p class="section-lead">Four DTC launch SKUs built around on-course use cases.</p>
         <div class="product-grid">
           <article class="product-card">
-            <p class="product-tag">Starter</p>
-            <h3>9-Hole Sampler</h3>
-            <p>6-pack mixed flavors for first-time players.</p>
-            <p class="price">$18</p>
+            <p class="product-tag">Single Serve</p>
+            <h3>Single Can</h3>
+            <p>Quick on-the-go pickup for range sessions or a single round.</p>
+            <p class="price">$4.99</p>
           </article>
           <article class="product-card featured">
-            <p class="product-tag">Best Seller</p>
-            <h3>Weekend Warrior</h3>
-            <p>12-pack built for two rounds plus range days.</p>
-            <p class="price">$34</p>
+            <p class="product-tag">Subscribe &amp; Save</p>
+            <h3>6-Pack</h3>
+            <p>Single-SKU 6-pack for recurring weekday rounds and practice blocks.</p>
+            <p class="price">$27.99 | $23.79/mo subscribe</p>
           </article>
           <article class="product-card">
-            <p class="product-tag">Clubhouse</p>
-            <h3>Pro Shop Case</h3>
-            <p>24-pack case for teams, events, and golf trips.</p>
-            <p class="price">$62</p>
+            <p class="product-tag">Mixed Performance</p>
+            <h3>The Round Pack</h3>
+            <p>3 MK.1 ENERGY + 3 MK.2 HYDRATE for balanced energy and hydration.</p>
+            <p class="price">$29.99 | $25.49/mo subscribe</p>
+          </article>
+          <article class="product-card">
+            <p class="product-tag">Best Value</p>
+            <h3>The Weekend Bag</h3>
+            <p>6 MK.1 ENERGY + 6 MK.2 HYDRATE for full weekend play coverage.</p>
+            <p class="price">$49.99 | $42.49/mo subscribe</p>
           </article>
         </div>
       </section>
 
       <section id="shop" class="section card shop-card">
-        <h2>Online Store</h2>
+        <h2>Shopify Store</h2>
         <p>
-          Fast checkout powered by Stripe payment links. Select your bundle and continue to secure
-          checkout.
+          Shop directly in Shopify with checkout, subscriptions, and future account management in one
+          place.
         </p>
-
-        <form id="checkout-form" class="checkout-form">
-          <label for="bundle">Select bundle</label>
-          <select id="bundle" name="bundle" required>
-            <option value="starter">9-Hole Sampler (6-pack)</option>
-            <option value="weekend" selected>Weekend Warrior (12-pack)</option>
-            <option value="clubhouse">Pro Shop Case (24-pack)</option>
-          </select>
-
-          <button class="btn btn-primary" type="submit">Continue to Checkout</button>
-          <p id="checkout-message" class="form-message" role="status" aria-live="polite"></p>
-        </form>
+        <p class="shop-note">
+          Subscription SKUs include 15% off for recurring orders: 6-Pack, Round Pack, and Weekend
+          Bag.
+        </p>
+        <a
+          class="btn btn-primary"
+          data-shopify-link
+          href="https://glfwtr.myshopify.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Shopify Store</a
+        >
       </section>
 
       <section id="email" class="section card email-card">
-        <h2>Early Access and Wholesale List</h2>
+        <h2>Join the Pre-Launch Waitlist</h2>
         <p>
-          Join our list for launch drops, member pricing, and early wholesale opportunities for pro
-          shops.
+          Be first to try GLF WTR. Get launch timing, first-order offers, and early subscriber
+          perks.
         </p>
 
         <form
@@ -110,20 +130,77 @@
           class="email-form"
           name="glf-waitlist"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
+          action="mailto:hello@glfwater.com"
+          data-endpoint="https://formspree.io/f/xbljankg"
         >
-          <input type="hidden" name="form-name" value="glf-waitlist" />
-          <input type="text" name="bot-field" hidden tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_subject" value="New GLF WTR waitlist signup" />
+          <label for="first-name">First name (optional)</label>
+          <input
+            id="first-name"
+            name="first_name"
+            type="text"
+            autocomplete="given-name"
+            placeholder="Taylor"
+          />
           <label for="email">Email address</label>
           <div class="email-row">
             <input id="email" name="email" type="email" placeholder="you@club.com" required />
-            <button class="btn btn-primary" type="submit">Join</button>
+            <button class="btn btn-primary" type="submit">Join Waitlist</button>
           </div>
           <p id="email-message" class="form-message" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
+
+    <div id="guide-popup" class="guide-popup" hidden>
+      <button
+        type="button"
+        class="guide-popup-backdrop"
+        id="guide-popup-dismiss"
+        aria-label="Close popup"
+      ></button>
+      <section
+        class="guide-popup-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guide-popup-title"
+      >
+        <button type="button" class="guide-popup-close" id="guide-popup-close" aria-label="Close">
+          ×
+        </button>
+        <p class="guide-popup-tag">Free Download</p>
+        <h2 id="guide-popup-title">Play 18 Like a Pro</h2>
+        <p>Get launch-only Subscribe &amp; Save offers in your inbox before public release.</p>
+        <form
+          id="popup-email-form"
+          class="email-form"
+          method="POST"
+          action="mailto:hello@glfwater.com"
+          data-endpoint="https://formspree.io/f/xbljankg"
+        >
+          <label for="popup-first-name">First name (optional)</label>
+          <input
+            id="popup-first-name"
+            name="first_name"
+            type="text"
+            autocomplete="given-name"
+            placeholder="Taylor"
+          />
+          <label for="popup-email">Email address</label>
+          <div class="email-row">
+            <input
+              id="popup-email"
+              name="email"
+              type="email"
+              placeholder="you@club.com"
+              required
+            />
+            <button class="btn btn-primary" type="submit">Send Guide</button>
+          </div>
+          <p id="popup-email-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
 
     <footer class="site-footer">
       <p>GLF Water | Built for Golfers</p>

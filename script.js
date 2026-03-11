@@ -1,101 +1,187 @@
-// Replace placeholder values with live Stripe links before launch.
 const SITE_CONFIG = {
-  stripePaymentLinks: {
-    starter: "https://buy.stripe.com/test_placeholder_starter",
-    weekend: "https://buy.stripe.com/test_placeholder_weekend",
-    clubhouse: "https://buy.stripe.com/test_placeholder_clubhouse"
-  },
-  // Leave blank to use Netlify Forms when data-netlify is enabled on the form.
-  // Set a full URL to post JSON to a custom endpoint instead.
-  emailCaptureEndpoint: ""
+  // Update after the Shopify storefront is live.
+  shopifyStoreUrl: "https://glfwtr.myshopify.com",
+  // Formspree endpoint for pre-launch waitlist capture.
+  emailCaptureEndpoint: "https://formspree.io/f/xbljankg",
+  // Mailbox fallback when the API endpoint is unavailable.
+  waitlistFallbackEmail: "hello@glfwater.com",
+  popupDelayMs: 16000,
+  popupFrequencyDays: 7,
+  hydrationGuideUrl: ""
 };
 
-const checkoutForm = document.querySelector("#checkout-form");
-const checkoutMessage = document.querySelector("#checkout-message");
-const bundleSelect = document.querySelector("#bundle");
-
+const shopifyLinks = document.querySelectorAll("[data-shopify-link]");
 const emailForm = document.querySelector("#email-form");
 const emailMessage = document.querySelector("#email-message");
+const popupEmailForm = document.querySelector("#popup-email-form");
+const popupEmailMessage = document.querySelector("#popup-email-message");
+const popupRoot = document.querySelector("#guide-popup");
+const popupCloseButton = document.querySelector("#guide-popup-close");
+const popupDismissButton = document.querySelector("#guide-popup-dismiss");
 
-const isPlaceholderLink = (value) => /placeholder/i.test(value);
-const hasNetlifyForm = emailForm?.hasAttribute("data-netlify");
-const netlifyFormName = emailForm?.getAttribute("name") || "glf-waitlist";
+const popupStateStorageKey = "glf_guide_popup_last_seen_at";
+const popupSessionDismissKey = "glf_guide_popup_dismissed_session";
+const popupFrequencyMs = SITE_CONFIG.popupFrequencyDays * 24 * 60 * 60 * 1000;
 
-checkoutForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const bundle = bundleSelect.value;
-  const url = SITE_CONFIG.stripePaymentLinks[bundle];
-
-  if (!url || isPlaceholderLink(url)) {
-    checkoutMessage.textContent = "Stripe link not configured yet. Update SITE_CONFIG in script.js.";
-    checkoutMessage.className = "form-message error";
+const setMessage = (element, type, text) => {
+  if (!element) {
     return;
   }
+  element.textContent = text;
+  element.className = `form-message ${type}`;
+};
 
-  checkoutMessage.textContent = "Redirecting to secure checkout...";
-  checkoutMessage.className = "form-message success";
-  window.location.href = url;
-});
+const buildMailtoLink = ({ email, firstName, source }) => {
+  const now = new Date().toISOString();
+  const subject = "GLF WTR Waitlist Signup";
+  const body = [
+    "New waitlist signup",
+    "",
+    `First name: ${firstName || "(not provided)"}`,
+    `Email: ${email}`,
+    `Source: ${source}`,
+    `Submitted at: ${now}`
+  ].join("\n");
+  const params = new URLSearchParams({ subject, body });
+  return `mailto:${SITE_CONFIG.waitlistFallbackEmail}?${params.toString()}`;
+};
 
-emailForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const formData = new FormData(emailForm);
-  const email = String(formData.get("email") || "").trim();
-
-  if (!email) {
-    emailMessage.textContent = "Enter a valid email address.";
-    emailMessage.className = "form-message error";
-    return;
+const openMailtoFallback = ({ email, firstName, source }) => {
+  if (!SITE_CONFIG.waitlistFallbackEmail) {
+    return false;
   }
+  window.location.href = buildMailtoLink({ email, firstName, source });
+  return true;
+};
 
-  const captureEndpoint = SITE_CONFIG.emailCaptureEndpoint || (hasNetlifyForm ? "/" : "");
+const captureLead = async ({ email, firstName, source, endpoint }) => {
+  const captureEndpoint = endpoint || SITE_CONFIG.emailCaptureEndpoint;
+  const payload = {
+    email,
+    first_name: firstName || "",
+    source,
+    createdAt: new Date().toISOString()
+  };
 
   if (!captureEndpoint) {
-    const key = "glf_waitlist_local";
-    const existing = JSON.parse(localStorage.getItem(key) || "[]");
-    existing.push({ email, createdAt: new Date().toISOString() });
-    localStorage.setItem(key, JSON.stringify(existing));
-    emailForm.reset();
-    emailMessage.textContent =
-      "Saved locally. Configure emailCaptureEndpoint in script.js for live collection.";
-    emailMessage.className = "form-message success";
+    return { mode: "none" };
+  }
+
+  const response = await fetch(captureEndpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (!response.ok) {
+    throw new Error("capture endpoint failed");
+  }
+
+  return { mode: "api" };
+};
+
+const submitEmailForm = async ({ form, messageNode, source, onSuccess }) => {
+  const formData = new FormData(form);
+  const email = String(formData.get("email") || "").trim();
+  const firstName = String(formData.get("first_name") || "").trim();
+
+  if (!email) {
+    setMessage(messageNode, "error", "Enter a valid email address.");
     return;
   }
 
   try {
-    const payload = {
+    const result = await captureLead({
       email,
-      source: "glf_landing_page",
-      createdAt: new Date().toISOString()
-    };
-
-    const useNetlifyEncoding = captureEndpoint === "/" && hasNetlifyForm;
-    const response = await fetch(captureEndpoint, useNetlifyEncoding
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            "form-name": netlifyFormName,
-            email: payload.email,
-            source: payload.source,
-            createdAt: payload.createdAt
-          }).toString()
-        }
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-    if (!response.ok) {
-      throw new Error("capture endpoint failed");
+      firstName,
+      source,
+      endpoint: form.getAttribute("data-endpoint") || SITE_CONFIG.emailCaptureEndpoint
+    });
+    form.reset();
+    if (result.mode === "none") {
+      setMessage(
+        messageNode,
+        "error",
+        "Signup endpoint unavailable. Please try again in a moment."
+      );
+    } else {
+      setMessage(messageNode, "success", "You are on the waitlist. Watch your inbox.");
     }
-
-    emailForm.reset();
-    emailMessage.textContent = "You are on the list. Watch your inbox.";
-    emailMessage.className = "form-message success";
+    if (onSuccess) {
+      onSuccess();
+    }
   } catch (_error) {
-    emailMessage.textContent = "Signup failed. Try again in a moment.";
-    emailMessage.className = "form-message error";
+    const opened = openMailtoFallback({ email, firstName, source });
+    if (opened) {
+      setMessage(
+        messageNode,
+        "success",
+        "Email app opened to submit your waitlist request. Send the draft to finish signup."
+      );
+      return;
+    }
+    setMessage(messageNode, "error", "Signup failed. Try again in a moment.");
   }
+};
+
+const closeGuidePopup = () => {
+  if (!popupRoot) {
+    return;
+  }
+  popupRoot.hidden = true;
+  localStorage.setItem(popupStateStorageKey, String(Date.now()));
+  sessionStorage.setItem(popupSessionDismissKey, "1");
+};
+
+const maybeScheduleGuidePopup = () => {
+  if (!popupRoot || sessionStorage.getItem(popupSessionDismissKey) === "1") {
+    return;
+  }
+
+  const lastSeenMs = Number(localStorage.getItem(popupStateStorageKey) || "0");
+  const nowMs = Date.now();
+
+  if (lastSeenMs > 0 && nowMs - lastSeenMs < popupFrequencyMs) {
+    return;
+  }
+
+  window.setTimeout(() => {
+    popupRoot.hidden = false;
+  }, SITE_CONFIG.popupDelayMs);
+};
+
+shopifyLinks.forEach((link) => {
+  link.href = SITE_CONFIG.shopifyStoreUrl;
 });
+
+emailForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await submitEmailForm({
+    form: emailForm,
+    messageNode: emailMessage,
+    source: "glf_landing_page"
+  });
+});
+
+popupEmailForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await submitEmailForm({
+    form: popupEmailForm,
+    messageNode: popupEmailMessage,
+    source: "glf_popup_guide",
+    onSuccess: () => {
+      if (SITE_CONFIG.hydrationGuideUrl) {
+        window.open(SITE_CONFIG.hydrationGuideUrl, "_blank", "noopener,noreferrer");
+      }
+      closeGuidePopup();
+    }
+  });
+});
+
+popupCloseButton?.addEventListener("click", closeGuidePopup);
+popupDismissButton?.addEventListener("click", closeGuidePopup);
+
+maybeScheduleGuidePopup();
